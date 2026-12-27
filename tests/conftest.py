@@ -1,0 +1,7 @@
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path[:0] = [str(ROOT), str(ROOT / "eval"), str(ROOT / "scripts")]
+subprocess.run([sys.executable, str(ROOT / "scripts" / "build_kb.py")], check=True)

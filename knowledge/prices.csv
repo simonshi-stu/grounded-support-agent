@@ -1,0 +1,4 @@
+model,min_qty,max_qty,unit_price,currency,trade_term,valid_until,status,note
+P10,20,199,89,USD,EXW,2099-12-31,ok,Demo price
+P10,200,,79,USD,EXW,2099-12-31,ok,Demo price
+P20,20,199,199,USD,EXW,,pending,No expiry date yet

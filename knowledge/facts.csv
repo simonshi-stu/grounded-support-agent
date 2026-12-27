@@ -1,0 +1,17 @@
+model,field,value,status,source,evidence,note
+P10,brightness,250 ANSI lumens,ok,knowledge/confirmed.md,P10: 250 ANSI lumens,
+P10,resolution,1280 x 720,ok,knowledge/confirmed.md,P10: 1280 x 720,
+P10,app,Lumora Cast,ok,knowledge/manuals/P10.md,Open the Lumora Cast app,
+P10,waterproof,Not waterproof. Keep it away from rain.,ok,knowledge/manuals/P10.md,P10 is not waterproof,
+P10,battery_life,Up to 2 hours at normal brightness,ok,knowledge/manuals/P10.md,lasts up to 2 hours at normal brightness,
+P10,charging_time,3 hours with a 5V/3A adapter,ok,knowledge/manuals/P10.md,Charging takes 3 hours with a 5V/3A adapter,
+P10,weight,,pending,knowledge/confirmed.md,,Two documents disagree: 480 g and 520 g
+P20,brightness,600 ANSI lumens,ok,knowledge/confirmed.md,P20: 600 ANSI lumens,
+P20,resolution,1920 x 1080,ok,knowledge/confirmed.md,P20: 1920 x 1080,
+P20,app,BeamLink,ok,knowledge/manuals/P20.md,open the BeamLink app,
+P20,splash_resistance,Splash resistant with the port cover closed. Do not put it in water.,ok,knowledge/manuals/P20.md,P20 is splash resistant with the port cover closed,
+P20,battery_life,Up to 4 hours in eco mode,ok,knowledge/manuals/P20.md,lasts up to 4 hours in eco mode,
+P20,charging_time,2.5 hours with a 20V/3A adapter,ok,knowledge/manuals/P20.md,Charging takes 2.5 hours with a 20V/3A adapter,
+P20,noise_level,,pending,knowledge/confirmed.md,,Not measured yet
+P30,availability,In development. It cannot be ordered yet.,ok,knowledge/confirmed.md,P30 is in development and cannot be ordered yet,
+P30,brightness,,pending,knowledge/confirmed.md,,Prototype only

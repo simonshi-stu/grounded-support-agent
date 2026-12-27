@@ -1,0 +1,12 @@
+id,model,questions,answer,status
+P10-connect,P10,How do I connect the projector to my phone? | The app cannot find it,"1. Turn on Bluetooth on the phone.
+2. Open Lumora Cast and choose P10.
+3. Two beeps mean it is paired.",ok
+P20-connect,P20,How do I connect the projector to my phone? | Casting does not work,"1. Join the projector and the phone to the same Wi-Fi network.
+2. Open BeamLink and scan the code on the wall.",ok
+P10-blurry,P10,The picture is blurry | How do I focus?,Turn the ring around the lens until the picture is sharp.,ok
+P20-blurry,P20,The picture is blurry | How do I focus?,It focuses by itself after about 2 seconds. Press the focus button to focus again.,ok
+COMPANY-factory,COMPANY,Are you a factory? | Do you make them yourselves?,"We design and sell the projectors. They are made at our partner factory.",ok
+COMPANY-logo,COMPANY,Can you print our logo? | OEM | private label,Yes. We can print your logo and customize the box. Please tell us the model and quantity.,ok
+COMPANY-retail,COMPANY,Can I buy just one? | retail,We sell in bulk only. The smallest order is 20 pcs.,ok
+COMPANY-video,COMPANY,Can you send a video of the production line?,,pending

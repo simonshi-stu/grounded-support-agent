@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grounded support agent</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:#1d2a2a;background:#eef1f0;height:100vh;display:flex;flex-direction:column}
+header{padding:12px 20px;background:#0f4c45;color:#fff;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font-size:17px;margin:0}header span{font-size:13px;margin-right:auto}
+#warn{background:#fff3cd;padding:10px 20px;border-bottom:1px solid #e5cf80}[hidden]{display:none!important}
+main{display:grid;grid-template-columns:minmax(0,3fr) minmax(280px,2fr);gap:16px;padding:16px;max-width:1200px;margin:0 auto;width:100%;flex:1;min-height:0}
+section{background:#fff;border:1px solid #d5dcda;border-radius:10px;display:flex;flex-direction:column;min-height:0}
+h2{font-size:14px;margin:0;padding:10px 14px;border-bottom:1px solid #e4e9e7}
+#chat{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#f5f2ec}
+.m{max-width:82%;padding:9px 12px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;font:inherit;color:inherit}
+.me{align-self:flex-end;background:#d7f5cc}.bot{align-self:flex-start;background:#fff;border:1px solid #e0e0da;cursor:pointer}
+.bot.sel{outline:2px solid #0f7a6c}.note{align-self:center;font-size:13px;color:#5c6866}
+#chips{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px 0}
+.b{font:inherit;border:1px solid #b9c5c2;background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;color:#1d2a2a}
+#chips .b{font-size:13px;padding:3px 10px}.b:disabled{opacity:.5;cursor:default}
+form{display:flex;gap:8px;padding:12px 14px}textarea{flex:1;min-width:0;font:inherit;padding:8px;border:1px solid #b9c5c2;border-radius:8px;resize:none;height:44px}
+form .b{background:#0f7a6c;color:#fff;border-color:#0f7a6c}
+#info{overflow:auto;padding:14px}#info h3{font-size:13px;margin:16px 0 4px;color:#4a5856}
+.tag{display:inline-block;padding:3px 10px;border-radius:6px;font-weight:700;background:#fde6cf;color:#8a4300}
+.answer{background:#d9f2e6;color:#0b5a3c}.clarify{background:#dfeafc;color:#1d4a8c}.refuse,.offtopic{background:#f8d9d9;color:#8c1c1c}
+.src{border-left:3px solid #b9c5c2;padding:4px 10px;margin:6px 0;white-space:pre-wrap;font-size:13px;overflow-wrap:anywhere}
+@media(max-width:760px){body{height:auto}main{grid-template-columns:minmax(0,1fr)}#chat{min-height:50vh}}
+</style>
+<header><h1 data-t="title"></h1><span id="st"></span><button class="b" id="new" type="button" data-t="fresh"></button><button class="b" id="lang" type="button"></button></header>
+<div id="warn" hidden></div>
+<main><section><h2 data-t="you"></h2><div id="chat" aria-live="polite"></div><div id="chips"></div>
+<form id="f"><textarea id="t"></textarea><button class="b" id="send" data-t="send"></button></form></section>
+<section><h2 data-t="inside"></h2><div id="info"></div></section></main>
+<script>
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const T={en:{title:'Grounded support agent',fresh:'New customer',you:'You are the customer',inside:'Internal view, hidden from the customer',send:'Send',ask:'Type a question and press Enter',empty:'Send a message to see the sources and checks. Select a reply to see its details again.',wait:'Working…',silent:'No reply from the bot. A person has to answer.',why:'Reason',src:'Sources used',none:'None',checks:'Checks before sending',lead:'Customer details',resume:'Let the bot reply again',resumed:'The bot is replying again',nokey:'DEEPSEEK_API_KEY is empty, so every question goes to a person. Put the key in .env; no restart needed.',down:'The program is not running.',fail:'Failed: ',other:'中文',mode:{full:'all entries in the prompt',search:'5 closest entries in the prompt'},act:{answer:'Answer',clarify:'Question back',handoff:'Hand off to a person',refuse:'Refuse',offtopic:'Off topic',paused:'Waiting for a person'}},
+zh:{title:'有依据的客服 Agent',fresh:'换一个新客户',you:'你扮演客户',inside:'内部信息，客户看不到',send:'发送',ask:'输入问题，回车发送',empty:'发一条消息，这里会显示依据和检查结果。点左边的回复可以再看一次。',wait:'正在查资料…',silent:'机器人没有回复，等人工处理。',why:'原因',src:'用到的资料',none:'没有',checks:'发送前检查',lead:'客户信息',resume:'恢复自动回复',resumed:'已恢复自动回复',nokey:'DEEPSEEK_API_KEY 还没填，现在所有问题都会转人工。填进 .env 就行，不用重启。',down:'程序没有在运行。',fail:'没有成功：',other:'English',mode:{full:'资料全部放进提示词',search:'只放最相关的 5 条资料'},act:{answer:'直接回答',clarify:'追问或问候',handoff:'转人工',refuse:'拒绝',offtopic:'无关问题',paused:'等人工处理'}}};
+let L=navigator.language.startsWith('zh')?'zh':'en',sid,busy=false,last=null,st=null;const t=k=>T[L][k];
+function words(){document.documentElement.lang=L;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('lang').textContent=t('other');$('t').placeholder=t('ask');$('t').setAttribute('aria-label',t('ask'));last?show(...last):$('info').textContent=t('empty');bar()}
+function fresh(){sid=crypto.randomUUID();last=null;$('chat').replaceChildren();$('info').textContent=t('empty')}
+function add(c,x){const e=el(c==='bot'?'button':'div','m '+c,x);$('chat').append(e);$('chat').scrollTop=1e9;return e}
+function show(r,b){last=[r,b];document.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
+ const n=$('info');n.replaceChildren(el('span','tag '+r.action,t('act')[r.action]||r.action));
+ if(r.reason)n.append(el('h3','',t('why')),el('div','',r.reason));
+ n.append(el('h3','',t('src')));r.sources.length?r.sources.forEach(s=>n.append(el('div','src',s.id+'\n'+s.text))):n.append(el('div','',t('none')));
+ if(r.checks.length){n.append(el('h3','',t('checks')));r.checks.forEach(c=>n.append(el('div','',c)))}
+ const d=Object.entries(r.lead||{});if(d.length){n.append(el('h3','',t('lead')));d.forEach(([k,v])=>n.append(el('div','',k+': '+v)))}
+ if(r.paused){const x=el('button','b',t('resume'));x.style.marginTop='16px';x.onclick=async()=>{await post('/api/resume',{session:sid});r.paused=false;x.remove();add('note',t('resumed'))};n.append(x)}}
+async function post(u,d){const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const j=await r.json();if(!r.ok)throw Error(j.error);return j}
+async function send(x){x=x.trim();if(!x||busy)return;busy=true;$('send').disabled=true;const me=sid;add('me',x);$('t').value='';const w=add('note',t('wait'));
+ try{const r=await post('/api/chat',{session:me,text:x});if(me!==sid)return;w.remove();const b=add('bot',r.reply||t('silent'));b.onclick=()=>show(r,b);show(r,b)}
+ catch(e){w.textContent=t('fail')+e.message}finally{busy=false;$('send').disabled=false;$('t').focus();status()}}
+function bar(){$('st').textContent=st?st.model+' · '+t('mode')[st.mode]:'';$('warn').textContent=!st?t('down'):t('nokey');$('warn').hidden=!!(st&&st.key)}
+async function status(){try{st=await(await fetch('/api/status')).json()}catch{st=null}bar()}
+['How do I connect P10 to my phone?','What is the battery life?','Price for 300 pcs of P10?','P20 每次充电多久？','Is P20 FCC certified?','¿Son una fábrica?'].forEach(q=>{const b=el('button','b',q);b.type='button';b.onclick=()=>send(q);$('chips').append(b)});
+$('f').onsubmit=e=>{e.preventDefault();send($('t').value)};
+$('t').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send($('t').value)}};
+$('lang').onclick=()=>{L=L==='en'?'zh':'en';words()};$('new').onclick=fresh;fresh();words();status();addEventListener('focus',status);
+</script></html>

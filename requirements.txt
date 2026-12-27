@@ -1,0 +1,4 @@
+pytest
+numpy
+# Only needed for SUPPORT_MODE=search and for eval/
+sentence-transformers

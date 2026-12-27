@@ -1,0 +1,5 @@
+key,value,status,note
+shipping,The buyer pays for shipping and may use their own freight forwarder.,ok,
+warranty,,pending,Being decided
+lead_time,,pending,Depends on quantity
+payment,,pending,Deposit not decided

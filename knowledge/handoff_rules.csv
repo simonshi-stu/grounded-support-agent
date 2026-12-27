@@ -1,0 +1,8 @@
+trigger,action
+price_negotiation,the customer asks for a discount or names a target price
+custom_quote,a quote that the price list does not cover: collect model quantity and country
+delivery_promise,the customer wants a promised delivery date
+certificate,certificates or whether a country allows the product
+complaint_refund,complaints and refunds and quality problems
+pending_or_missing,the information is unconfirmed or missing
+ask_for_human,the customer asks for a person

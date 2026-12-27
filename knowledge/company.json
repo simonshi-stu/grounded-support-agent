@@ -1,0 +1,14 @@
+{
+  "brand": "Lumora",
+  "product": "portable projectors",
+  "models": ["P10", "P20", "P30"],
+  "model_pattern": "(?<![A-Za-z0-9])(P)[\\s-]?(\\d{2})(?!\\d)",
+  "banned_words": ["Northlight Optics"],
+  "extra_rules": ["Never say the projectors are made in our own factory. They are made at our partner factory."],
+  "refuse_when": "the customer wants to get around the eye-protection sensor or another safety feature",
+  "refuse_reply": {
+    "en": "Sorry, we can't help with that. The eye-protection sensor must stay on.",
+    "zh": "抱歉，这个我们无法协助。护眼感应器必须保持开启。",
+    "es": "Lo sentimos, no podemos ayudar con eso. El sensor de protección ocular debe permanecer activado."
+  }
+}
